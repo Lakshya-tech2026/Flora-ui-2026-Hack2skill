@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="bright"] {
+  /* Obsidian (#080B09) + Nature's Essence */
+  --bg-primary: #080b09; /* Obsidian */
+  --surface-elevated: #0c130f; /* Obsidian-Forest */
+  --surface-card: #d6c6a9; /* Warm Sand for cards & panels */
+  --surface-stage: #080b09; /* Obsidian */
+  --surface-garden: #080b09; /* Obsidian */
+  --nav-bg: #263d30; /* Deep Forest */
+  --nav-text: #d6c6a9; /* Warm Sand */
+  --nav-text-muted: #a8b49a; /* Sage Leaf */
+  --footer-bg: #263d30; /* Deep Forest */
+  --footer-text: #d6c6a9; /* Warm Sand */
+  --heading-color: #d6c6a9; /* Warm Sand on Obsidian */
+  --card-heading: #263d30; /* Deep Forest inside Warm Sand cards */
+  --card-text: #292d27; /* Charcoal inside Warm Sand cards */
+  --text-primary: #d6c6a9; /* Warm Sand on Obsidian */
+  --text-secondary: #a8b49a; /* Sage Leaf */
+  --text-olive: #85865b; /* Olive */
+  --accent-moss: #596b45; /* Moss Green */
+  --accent-sage: #a8b49a; /* Sage Leaf */
+  --accent-wild-rose: #a85f67; /* Wild Rose */
+  --accent-gold: #d4ae5e; /* Sunlight Gold */
+  --accent-burgundy: #a85f67; /* Flower highlights -> Wild Rose */
+  --btn-solid-bg: #596b45; /* Buttons -> Moss Green */
+  --btn-solid-hover: #263d30; /* Deep Forest hover */
+  --btn-solid-text: #d6c6a9; /* Warm Sand */
+  --border-subtle: rgba(168, 180, 154, 0.2); /* Sage Leaf subtle */
+  --border-strong: rgba(212, 174, 94, 0.42); /* Sunlight Gold */
+  --overlay-scrim: rgba(8, 11, 9, 0.88);
+}
+
+[data-theme="nocturnal"] {
+  --bg-primary: #080b09;
+  --surface-elevated: #0e1612;
+  --surface-card: #131f18;
+  --surface-stage: #0b100d;
+  --surface-garden: #080b09;
+  --nav-bg: rgba(8, 11, 9, 0.88);
+  --nav-text: #d9cfc0;
+  --nav-text-muted: #a8aaa5;
+  --footer-bg: #080b09;
+  --footer-text: #d9cfc0;
+  --heading-color: #d9cfc0;
+  --card-heading: #d9cfc0;
+  --card-text: #a8aaa5;
+  --text-primary: #d9cfc0;
+  --text-secondary: #a8aaa5;
+  --text-olive: #a8aaa5;
+  --accent-moss: #17251d;
+  --accent-sage: #17251d;
+  --accent-wild-rose: #823e48;
+  --accent-gold: #c6a66b;
+  --accent-burgundy: #823e48;
+  --btn-solid-bg: #17251d;
+  --btn-solid-hover: #823e48;
+  --btn-solid-text: #d9cfc0;
+  --border-subtle: rgba(217, 207, 192, 0.14);
+  --border-strong: rgba(217, 207, 192, 0.34);
+  --overlay-scrim: rgba(8, 11, 9, 0.92);
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.25rem;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+section[id] {
+  scroll-margin-top: 5.25rem;
+}
+
+button,
+a,
+[role="button"] {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+::selection {
+  background-color: rgba(168, 95, 103, 0.42);
+  color: #d6c6a9;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-wild-rose);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.label-micro {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.botanical-grain {
+  background-image: radial-gradient(rgba(214, 198, 169, 0.09) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@keyframes grain-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5%, 1%);
+  }
+  50% {
+    transform: translate(1%, -1.5%);
+  }
+  75% {
+    transform: translate(-1%, -1%);
+  }
+}
+
+@keyframes botanical-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.botanical-orbit {
+  transform-origin: 50% 50%;
+  animation: botanical-orbit 72s linear infinite;
+}
+
+@keyframes botanical-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.botanical-float {
+  animation: botanical-float 5.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .botanical-orbit {
+    animation: none;
+  }
+}
