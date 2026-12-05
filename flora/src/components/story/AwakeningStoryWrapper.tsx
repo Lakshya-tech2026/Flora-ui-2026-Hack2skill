@@ -238,8 +238,8 @@ export const AwakeningStoryWrapper: React.FC = () => {
                         "linear-gradient(to top, rgba(8,11,9,0.88) 0%, transparent 55%)",
                     }}
                   />
-                  <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between">
-                    <div>
+                  <div className="absolute right-4 bottom-4 left-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-3">
+                    <div className="min-w-0 text-left">
                       <span className="label-micro block text-[9px] text-[var(--accent-gold)]">
                         {flower.numeral}
                       </span>
@@ -247,7 +247,7 @@ export const AwakeningStoryWrapper: React.FC = () => {
                         {flower.name}
                       </span>
                     </div>
-                    <span className="text-[10px] tracking-[0.18em] text-[#A8B49A] uppercase">
+                    <span className="text-right text-[10px] leading-relaxed tracking-[0.18em] text-[#A8B49A] uppercase">
                       {flower.essence}
                     </span>
                   </div>
